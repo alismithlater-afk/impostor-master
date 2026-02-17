@@ -1,0 +1,14 @@
+{
+  "appId": "com.impostormaster.app",
+  "appName": "Impostor Master",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": true
+  }
+}
