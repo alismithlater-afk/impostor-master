@@ -1,6 +1,5 @@
 
 export type GameStatus = 'setup' | 'revealing' | 'discussion' | 'finished';
-export type LanguageCode = 'en' | 'fa' | 'ru' | 'hi' | 'ur' | 'de' | 'ar';
 
 export interface Category {
   id: string;
@@ -10,8 +9,6 @@ export interface Category {
   hints: Record<string, string>;
   isCustom?: boolean;
   iconName?: string;
-  // Used to flag categories that are mirrored from English and should be hidden in specific languages
-  isMirrored?: boolean;
 }
 
 export interface Player {
@@ -43,7 +40,6 @@ export interface GameState {
   startingPlayerName: string;
   timerLength: number;
   revealPhase: 'waiting' | 'showing' | 'passing';
-  useHints: boolean;
   createdAt: number;
 }
 
@@ -53,7 +49,6 @@ export interface Settings {
   animationIntensity: 'normal' | 'reduced';
   defaultImpostorCount: number;
   defaultTimer: number;
-  language?: LanguageCode;
 }
 
 export interface User {
@@ -61,7 +56,6 @@ export interface User {
   name: string;
   email: string;
   savedPlayers: string[];
-  globalNames: string[];
+  globalNames: string[]; // Persistence for common player names
   stats: Record<string, PlayerStats>;
-  language?: LanguageCode;
 }
